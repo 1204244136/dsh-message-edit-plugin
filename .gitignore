@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# pnpm local store
+.pnpm-store/
+
+# build output
+lib/
+dist/
+
+# pack archives
+*.tgz
+
+# debug artifacts (playwright CLI dumps, logs, screenshots)
+.playwright-cli/
+playwright-report/
+test-results/
+coverage/
+
+# misc
+*.log
+.DS_Store
