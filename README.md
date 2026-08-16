@@ -29,20 +29,32 @@
 
 ## 安装
 
-以 tgz 包方式安装到 dsh profile 中（示例为 `~/.dsh/profiles/web/package.json`）：
+### 方式一：一条命令（推荐）
+
+插件声明了 `dsh.bundle`，`dsh plugin` 安装后会自动把它加入 profile 的 `dsh.profile.bundles` 层，无需手改任何配置：
+
+```bash
+dsh plugin --profile web add github:1204244136/dsh-message-edit-plugin
+```
+
+> 首次安装 git 依赖时，pnpm 会拦截其 `prepare` 构建脚本并打印一个 allow key（形如 `github.com/1204244136/dsh-message-edit-plugin`）—— 把它加入 `~/.dsh/profiles/web/pnpm-workspace.yaml` 的 `allowBuilds` 后重新执行一次即可。
+
+更新 / 卸载：
+
+```bash
+dsh plugin --profile web update dsh-message-edit-plugin
+dsh plugin --profile web remove dsh-message-edit-plugin
+```
+
+### 方式二：手动编辑 profile
+
+在 `~/.dsh/profiles/web/package.json` 中同时添加依赖与 bundle 层，然后在 profile 目录执行 `pnpm install`：
 
 ```json
 {
   "dependencies": {
-    "dsh-message-edit-plugin": "file:path/to/dsh-message-edit-plugin/dsh-message-edit-plugin-0.1.2.tgz"
-  }
-}
-```
-
-在 profile 的 `dsh.profile.bundles` 中加入 `dsh-message-edit-plugin`，插件自带的 `cordis.patch.yml` 会向 bundle 注入 `message-edit` 条目。
-
-```json
-{
+    "dsh-message-edit-plugin": "github:1204244136/dsh-message-edit-plugin"
+  },
   "dsh": {
     "profile": {
       "bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-message-edit-plugin"]
@@ -50,6 +62,8 @@
   }
 }
 ```
+
+插件自带的 `cordis.patch.yml` 会向 bundle 注入 `message-edit` 条目。
 
 依赖（peer）：`@deepseek-ai/cordis`、`@deepseek-ai/dsh-client-locale`、`@deepseek-ai/dsh-client-runtime`、`@deepseek-ai/dsh-client-ui-*`（attachment / conversation / primitives / slots）、`react ^18.2`。
 
