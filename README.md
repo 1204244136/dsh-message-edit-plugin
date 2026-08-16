@@ -29,15 +29,13 @@
 
 ## 安装
 
-### 方式一：一条命令（推荐）
-
-插件声明了 `dsh.bundle`，`dsh plugin` 安装后会自动把它加入 profile 的 `dsh.profile.bundles` 层，无需手改任何配置：
+### 方式一：npm 发布版（推荐，一条命令）
 
 ```bash
-dsh plugin --profile web add github:1204244136/dsh-message-edit-plugin
+dsh plugin --profile web add dsh-message-edit-plugin
 ```
 
-> 首次安装 git 依赖时，pnpm 会拦截其 `prepare` 构建脚本并打印一个 allow key（形如 `github.com/1204244136/dsh-message-edit-plugin`）—— 把它加入 `~/.dsh/profiles/web/pnpm-workspace.yaml` 的 `allowBuilds` 后重新执行一次即可。
+从 npm registry 安装：无需构建、无需 allowBuilds、无需本地 git，秒级完成。插件声明了 `dsh.bundle`，`dsh plugin` 安装后会自动把它加入 profile 的 `dsh.profile.bundles` 层，无需手改任何配置。
 
 更新 / 卸载：
 
@@ -46,14 +44,22 @@ dsh plugin --profile web update dsh-message-edit-plugin
 dsh plugin --profile web remove dsh-message-edit-plugin
 ```
 
-### 方式二：手动编辑 profile
+### 方式二：GitHub 源码安装
+
+```bash
+dsh plugin --profile web add github:1204244136/dsh-message-edit-plugin
+```
+
+安装过程无需本地 git 或手动 clone：pnpm 自动拉取 GitHub 源码并构建。首次安装时 pnpm 会拦截插件的 `prepare` 构建脚本并打印一个 allow key（形如 `dsh-message-edit-plugin@https://codeload.github.com/...`）—— 把它加入 `~/.dsh/profiles/web/pnpm-workspace.yaml` 的 `allowBuilds` 后重新执行一次即可（注意：key 随 commit 变化，每次更新后需追加新 key）。
+
+### 方式三：手动编辑 profile
 
 在 `~/.dsh/profiles/web/package.json` 中同时添加依赖与 bundle 层，然后在 profile 目录执行 `pnpm install`：
 
 ```json
 {
   "dependencies": {
-    "dsh-message-edit-plugin": "github:1204244136/dsh-message-edit-plugin"
+    "dsh-message-edit-plugin": "^0.1.2"
   },
   "dsh": {
     "profile": {
